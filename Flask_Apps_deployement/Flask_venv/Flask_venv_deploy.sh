@@ -37,14 +37,14 @@ python -m pip install flask
 #Start application, log and save process ID
 # 2>1& & remove empty spaces in log files.
 echo "starting application."
-nohup python flask_app_login.py > flask_app_login.log 2>1& &
+nohup python flask_app_login.py > flask_app_login.log 2>&1 &
 echo $! > flask_app_login.pid
 
 #deactivate venv
 deactivate
 
 echo "Deployment complete."
-echo "Apllicaiton port: 5050, Proccess ID: $(cat flask_app_login.pid), Log File: flask_app_login.log
+echo "Apllicaiton port: 5050, Proccess ID: $(cat flask_app_login.pid), Log File: flask_app_login.log"
 
 
 
