@@ -1,7 +1,7 @@
 set -e 
 
 #Variables
-REPO_URL="https://github.com/MattVanNieuwenhove/IC-Flask-MatthewVannieuwenhove/Flask_apps.git"
+REPO_URL="https://github.com/MattVanNieuwenhove/IC-Flask-MatthewVannieuwenhove.git"
 APP_DIR="Flask_login"
 VENV_DIR=".Flask_login_venv"
 
