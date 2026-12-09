@@ -6,6 +6,8 @@ APP_DIR="Flask_login_docker"
 IMAGE_NAME="flask_app_docker"
 CONTAINER_NAME="Flask_login"
 APP_PORT="5050"
+HOST_DB_DIR="/home/cisco/Flask_login_docker/Flask_login"
+CONTAINER_DB_DIR="/app/Flask_Login/Flask_login"
 
 #remove older folders before pulling new ones
 sudo rm -rf "$APP_DIR"
@@ -43,6 +45,7 @@ echo "Starting Docker Image."
 sudo docker run -d \
     --name "$CONTAINER_NAME" \
     -p "$APP_PORT:5050" \
+    -v "$HOST_DB_DIR:$CONTAINER_DB_DIR" \
     "$IMAGE_NAME"
 
 echo "Deployment done."
