@@ -3,21 +3,23 @@ set -e
 #variables
 REPO_URL="https://github.com/MattVanNieuwenhove/IC-Flask-MatthewVannieuwenhove.git"
 APP_DIR="Flask_login_docker"
-IMAGE_NAME="Flask_app_docker"
+IMAGE_NAME="flask_app_docker"
 CONTAINER_NAME="Flask_login"
 APP_PORT="5050"
 
-
+#remove older folders before pulling new ones
+sudo rm -rf "$APP_DIR"
 #cloning app from github
 echo "Downloading Application"
-git clone git clone "$REPO_URL" "$APP_DIR"
+git clone "$REPO_URL" "$APP_DIR"
+echo "Download comlete."
 
 #creating dockerfile
-cd "APP_DIR"
+cd "$APP_DIR"
 echo "Creating Dockerfile."
-cat > Dockerfile <<'OEF'
-FROM python3.12-slim
-WORKDIR /app
+cat > Dockerfile <<'EOF'
+FROM python:3.12-slim
+WORKDIR /app/Flask_Login
 COPY . .
 
 RUN if [ -f requirements.txt] ; then \
@@ -43,7 +45,7 @@ sudo docker run -d \
     -p "$APP_PORT:5050" \
     "$IMAGE_NAME"
 
-echo "Deployment done.
+echo "Deployment done."
 
 sudo docker ps --filter "name=$CONTAINER_NAME"
 echo "port 5050"
