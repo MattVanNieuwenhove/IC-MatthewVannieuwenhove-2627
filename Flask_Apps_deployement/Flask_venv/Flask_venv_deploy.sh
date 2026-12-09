@@ -33,11 +33,12 @@ cd "$APP_DIR"
 #
 echo "Installing dependencies."
 python -m pip install flask
+python -m pip install cryptography
 
 #Start application, log and save process ID
 # 2>1& & remove empty spaces in log files.
 echo "starting application."
-nohup Flask_login/python flask_app_login.py > flask_app_login.log 2>&1 &
+nohup python Flask_login/flask_app_login.py > flask_app_login.log 2>&1 &
 echo $! > flask_app_login.pid
 
 #deactivate venv
