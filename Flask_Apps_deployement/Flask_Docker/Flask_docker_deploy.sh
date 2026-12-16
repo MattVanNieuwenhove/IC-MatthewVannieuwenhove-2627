@@ -6,8 +6,15 @@ APP_DIR="Flask_login_docker"
 IMAGE_NAME="flask_app_docker"
 CONTAINER_NAME="Flask_login"
 APP_PORT="5050"
-HOST_DB_DIR="/home/cisco/Flask_login_docker/Flask_login"
+HOST_DB_DIR="/home/cisco/Flask_data"
 CONTAINER_DB_DIR="/app/Flask_Login/Flask_login"
+LOG_FILE="Flask_docker_log.txt"
+
+
+#Logging
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "$LOG_FILE"
+}
 
 #remove older folders before pulling new ones
 sudo rm -rf "$APP_DIR"
@@ -33,7 +40,7 @@ RUN if [ -f requirements.txt] ; then \
 
 EXPOSE 5050
 
-CMD ["python", "flask_app_login.py"]
+CMD ["python", "Flask_login/flask_app_login.py"]
 EOF
 
 #building image
@@ -45,11 +52,17 @@ echo "Starting Docker Image."
 sudo docker run -d \
     --name "$CONTAINER_NAME" \
     -p "$APP_PORT:5050" \
-    -v "$HOST_DB_DIR:$CONTAINER_DB_DIR" \
+    -v "$HOST_DB_DIR/user.db:/app/Flask_Login/Flask_login/user.db" \
     "$IMAGE_NAME"
 
-echo "Deployment done."
+sudo docker run -d \
+    --name "${CONTAINER_NAME}_2" \
+    -p "$((APP_PORT + 1)):5050" \
+    -v "$HOST_DB_DIR/user.db:/app/Flask_Login/Flask_login/user.db" \
+    "$IMAGE_NAME"
+
+echo "Deployment done. $(date '+%Y-%m-%d %H:%M:%S')"
 
 sudo docker ps --filter "name=$CONTAINER_NAME"
-echo "port 5050"
+sudo docker ps --filter "name=${CONTAINER_NAME}_2"
 
